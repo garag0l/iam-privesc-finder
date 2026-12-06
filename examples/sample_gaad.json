@@ -1,0 +1,150 @@
+{
+  "UserDetailList": [
+    {
+      "UserName": "dev-deploy",
+      "Arn": "arn:aws:iam::123456789012:user/dev-deploy",
+      "AttachedManagedPolicies": [],
+      "GroupList": [],
+      "UserPolicyList": [
+        {
+          "PolicyName": "deploy-functions",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "iam:PassRole",
+                  "lambda:CreateFunction",
+                  "lambda:InvokeFunction"
+                ],
+                "Resource": "*"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "UserName": "analyst",
+      "Arn": "arn:aws:iam::123456789012:user/analyst",
+      "AttachedManagedPolicies": [],
+      "GroupList": [],
+      "UserPolicyList": [
+        {
+          "PolicyName": "read-buckets",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": ["s3:ListAllMyBuckets", "s3:GetObject"],
+                "Resource": "*"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "UserName": "ops",
+      "Arn": "arn:aws:iam::123456789012:user/ops",
+      "AttachedManagedPolicies": [],
+      "GroupList": [],
+      "UserPolicyList": [
+        {
+          "PolicyName": "manage-users",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": "iam:AttachUserPolicy",
+                "Resource": "*",
+                "Condition": {
+                  "Bool": { "aws:MultiFactorAuthPresent": "true" }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "UserName": "readonly-bill",
+      "Arn": "arn:aws:iam::123456789012:user/readonly-bill",
+      "AttachedManagedPolicies": [],
+      "GroupList": [],
+      "UserPolicyList": [
+        {
+          "PolicyName": "billing-read",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": ["s3:Get*", "ce:GetCostAndUsage", "cloudwatch:GetMetricData"],
+                "Resource": "*"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "GroupDetailList": [],
+  "RoleDetailList": [
+    {
+      "RoleName": "lambda-admin-role",
+      "Arn": "arn:aws:iam::123456789012:role/lambda-admin-role",
+      "AssumeRolePolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": { "Service": "lambda.amazonaws.com" },
+            "Action": "sts:AssumeRole"
+          }
+        ]
+      },
+      "AttachedManagedPolicies": [],
+      "RolePolicyList": [
+        {
+          "PolicyName": "admin",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              { "Effect": "Allow", "Action": "*", "Resource": "*" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "RoleName": "break-glass",
+      "Arn": "arn:aws:iam::123456789012:role/break-glass",
+      "AssumeRolePolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": { "AWS": "arn:aws:iam::123456789012:user/analyst" },
+            "Action": "sts:AssumeRole"
+          }
+        ]
+      },
+      "AttachedManagedPolicies": [],
+      "RolePolicyList": [
+        {
+          "PolicyName": "admin",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              { "Effect": "Allow", "Action": "*", "Resource": "*" }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

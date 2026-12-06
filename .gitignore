@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+gaad.json
+*.local.json
+.DS_Store
