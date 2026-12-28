@@ -1,15 +1,21 @@
 # IAM Privesc Finder
 
-Hand Claude your AWS account's IAM, get back every user and role that can make itself admin — the exact permissions that allow it, how to confirm it read-only, and the policy fix.
+Find every AWS IAM user and role that can make itself admin. It checks an account export against 30 known privilege escalation paths, offline.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Works with Claude Code](https://img.shields.io/badge/works%20with-Claude%20Code-d97757)](https://docs.claude.com/en/docs/claude-code/overview)
-[![Works with Claude.app](https://img.shields.io/badge/works%20with-Claude.app-d97757)](https://claude.ai)
-[![GitHub stars](https://img.shields.io/github/stars/garag0l/iam-privesc-finder?style=flat)](https://github.com/garag0l/iam-privesc-finder/stargazers)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme-dark.svg">
+  <img src="docs/readme-light.svg" width="760" alt="The user dev-deploy can pass, create and invoke a Lambda function as lambda-admin-role">
+</picture>
+
+```bash
+npx skills add garag0l/iam-privesc-finder
+```
+
+That adds it to Claude Code and other coding agents as a skill. [Other ways to install](#install)
 
 A Claude skill that reviews AWS IAM the way a cloud pentester does. Export your account's identities with one read-only command, hand the JSON to Claude, and it finds every principal that can climb to admin — then writes each one up with evidence, a read-only confirmation step, and the fix.
-
-![demo](docs/demo.svg)
 
 ## What it does
 
@@ -17,7 +23,7 @@ A bundled, standard-library-only Python script reads `aws iam get-account-author
 
 ## Example
 
-The screenshot above is real output from the committed sample. From one account snapshot the script flags:
+From the bundled sample account, the script flags:
 
 - **PRIVESC** — `dev-deploy` can create a Lambda, pass it the admin role `lambda-admin-role`, and invoke it. Game over.
 - **CHAIN** — `analyst` holds no dangerous permission directly, but can assume `break-glass`, which is admin.
@@ -99,6 +105,14 @@ This is for accounts you own or are explicitly authorized to assess. The checker
 ## Contributing
 
 Issues and pull requests are welcome — a new escalation path, a sharper fix, a false positive the checker should drop. Keep the script standard-library-only and offline.
+
+## More from Murat Bekgi
+
+- [agent-cred-audit](https://github.com/garag0l/agent-cred-audit): credentials on a dev machine
+- [pentest-finding-writer](https://github.com/garag0l/pentest-finding-writer): pentest notes to a finished finding
+- [nmap-recon-triage](https://github.com/garag0l/nmap-recon-triage): Nmap scan to recon plan
+
+I'm a penetration tester and write about security at [muratbekgi.com](https://muratbekgi.com).
 
 ## License
 
